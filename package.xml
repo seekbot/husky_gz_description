@@ -4,10 +4,10 @@
   <name>husky_gz_description</name>
   <version>0.1.0</version>
   <description>
-    Clearpath Husky description and test worlds for Gazebo Sim, not tied to any project.
+    Clearpath Husky URDF/XACRO description and test worlds for simulation (mainly Gazebo).
   </description>
 
-  <maintainer email="ji.jeong@uni-bonn.de">Ji Jeong</maintainer>
+  <maintainer email="ji01jeong@gmail.com">Ji Jeong</maintainer>
   <!-- Husky URDF and meshes are derived from Clearpath's husky_description (BSD-3-Clause).
        maze.sdf (turtlebot4_simulator) and d435.urdf.xacro (RealSense) are Apache-2.0. -->
   <license>BSD-3-Clause</license>
