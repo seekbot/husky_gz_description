@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Based on Hokuyo UST10 2D LiDAR -->
+<!-- https://github.com/husky/husky/blob/noetic-devel/husky_description/urdf/accessories/hokuyo_ust10.urdf.xacro -->
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"> 
+    <!-- Mount XACRO -->
+    <xacro:macro name="lidar_2d_mount" params="prefix ns min_angle:=-2.35619 max_angle:=2.35619 *origin">
+        
+        <xacro:macro name="lidar_2d" params="frame:=laser">
+       
+            <link name="${frame}">
+                <inertial>
+                <mass value="1.1" />
+                <origin xyz="0 0 0" />
+                <inertia ixx="${0.0833333 * 1.1 * (0.102*0.102 + 0.152*0.152)}" ixy="0.0" ixz="0.0"
+                    iyy="${0.0833333 * 1.1 * (0.105*0.105 + 0.152*0.152)}" iyz="0.0"
+                    izz="${0.0833333 * 1.1 * (0.105*0.105 + 0.102*0.102)}" />
+                </inertial>
+            </link>
+        </xacro:macro>
+
+        <xacro:lidar_2d frame="${ns}/${prefix}_laser"/>
+
+        <link name="${ns}/${prefix}_laser_mount">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="file://$(find husky_gz_description)/meshes/husky/hokuyo_ust10.stl" />
+                </geometry>
+                <material name="dark_grey"><color rgba="0.2 0.2 0.2 1.0" /></material>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0.0175" rpy="0 0 0" />
+                <geometry>
+                <box size="0.05 0.05 0.035" />
+                </geometry>
+            </collision>
+            <collision>
+                <origin xyz="0 0 0.035" rpy="0 0 0" />
+                <geometry>
+                <cylinder radius="0.024" length="0.07" />
+                </geometry>
+            </collision>
+        </link>
+        
+        <joint name="${ns}/${prefix}_laser_mount_joint" type="fixed">
+            <xacro:insert_block name="origin"/>
+            <parent link="${ns}/top_plate_link"/>
+            <child link="${ns}/${prefix}_laser_mount"/>
+        </joint>
+
+        <joint name="${ns}/${prefix}_laser_joint" type="fixed">
+            <!-- This offset is from the base of the bracket to the LIDAR's focal point. -->
+            <origin xyz="0 0 0.0474" rpy="0 0 0" />
+            <parent link="${ns}/${prefix}_laser_mount" />
+            <child link="${ns}/${prefix}_laser" />
+        </joint>
+
+        <!-- <gazebo reference="${prefix}_laser_mount">
+            <material>Gazebo/DarkGrey</material>
+        </gazebo> -->
+    </xacro:macro>
+</robot>
