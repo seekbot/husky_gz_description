@@ -52,6 +52,7 @@
     <gazebo>
         <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
             <topic>$(arg ns)/joint_states</topic>
+            <update_rate>50</update_rate>
             <joint_name>$(arg ns)/front_left_wheel</joint_name>
             <joint_name>$(arg ns)/front_right_wheel</joint_name>
             <joint_name>$(arg ns)/rear_left_wheel</joint_name>
