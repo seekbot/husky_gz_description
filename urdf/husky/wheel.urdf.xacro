@@ -6,7 +6,7 @@
         <link name="${namespace}/${wheel_prefix}_wheel_link">
             <inertial>
                 <mass value="2.637"/>
-                <inertia ixx="0.02467" iyy="0.04411" izz="0.02467" 
+                <inertia ixx="0.02467" iyy="0.04411" izz="0.02467"
                         ixy="0" ixz="0" iyz="0"/>
             </inertial>
 

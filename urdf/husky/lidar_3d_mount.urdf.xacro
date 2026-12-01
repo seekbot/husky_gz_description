@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro"> 
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="vlp16_mount" params="prefix parent_link topic height:=0.12 *origin">
     <!--
       The VLP16 is mounted to a pair of extrusion rods on top of the main sensor arch

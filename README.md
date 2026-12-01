@@ -7,6 +7,19 @@ project-specific sensor layouts and launch files live in the packages that use i
 xacro $(ros2 pkg prefix husky_gz_description)/share/husky_gz_description/urdf/husky/husky.urdf.xacro rgbd_enabled:=False
 ```
 
+## Notes
+
+### Effective wheel separation (`gz_sim.urdf.xacro`)
+
+DiffDrive uses `wheel_separation_effective = track * 1.207`, not `track` (0.555 m). A four-wheel skid-steer base scrubs its wheels when turning, so its effective kinematic track is wider than the geometric wheel spacing. DiffDrive uses this one value in both directions: commanded yaw rate to wheel speeds, and wheel speeds to reported odometry.
+
+With `track`, the robot under-rotated by about 17 % versus the command, and wheel odometry over-reported yaw by a factor of 1.207 (measured over 5 bags in an earlier project with this model, sd 0.004). After each 180° turn, the wheel-odometry heading was off by 37°.
+
+- Do not use `track` for DiffDrive.
+- Do not change `track`: it also positions the wheels.
+- A controller that rescales yaw rate must assume this value.
+
+
 ## Third-party assets
 
 | Asset | Source | License |

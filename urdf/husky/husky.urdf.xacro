@@ -36,7 +36,7 @@
     <xacro:arg name="laser_3d_parent"       default="$(optenv HUSKY_LASER_3D_PARENT top_plate_link)"/>
     <xacro:arg name="laser_3d_xyz"          default="$(optenv HUSKY_LASER_3D_XYZ 0 0 0)" />
     <xacro:arg name="laser_3d_rpy"          default="$(optenv HUSKY_LASER_3D_RPY 0 0 0)" />
-    
+
     <xacro:arg name="samples"               default="1875" />
     <xacro:arg name="lasers"                default="16" />
 
@@ -60,8 +60,8 @@
         <inertial>
             <origin xyz="0 0 0.062329" rpy="0 0 0"/>
             <mass value="46.064"/>
-            <inertia 
-                ixx="0.615397" ixy="-0.0240585" ixz="-0.120749" 
+            <inertia
+                ixx="0.615397" ixy="-0.0240585" ixz="-0.120749"
                 iyy="1.75388" iyz="-0.0028322" izz="2.03641"/>
         </inertial>
 
@@ -102,7 +102,7 @@
                 <mesh filename="file://$(find husky_gz_description)/meshes/husky/user_rail.dae" scale="1 1 1"/>
             </geometry>
         </visual>
-        
+
     </link>
 
     <!-- Base footprint -->
@@ -185,7 +185,7 @@
     </xacro:if>
 
     <!-- RGB-D -->
-    <xacro:if value="$(arg rgbd_enabled)">     
+    <xacro:if value="$(arg rgbd_enabled)">
         <xacro:realsense_sensor prefix="$(arg ns)/$(arg rgbd_prefix)"
                                 parent="$(arg ns)/$(arg rgbd_parent)">
             <origin xyz="$(arg rgbd_xyz)" rpy="$(arg rgbd_rpy)"/>

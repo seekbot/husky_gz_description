@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <robot name="gz_sim_misc" xmlns:xacro="http://ros.org/wiki/xacro">
-    
+
     <!-- Differential drive -->
-    <!-- A 4-wheel skid-steer scrubs, so its effective kinematic track is wider than
-         the geometric wheel spacing. DiffDrive divides by this one value in BOTH
-         directions - commanded yaw rate -> wheel speeds, and wheel speeds -> reported
-         odometry - so using ${track} here made the robot under-rotate ~17% versus
-         command while wheel_odom over-reported yaw by 1.207 (measured across 5 bags,
-         sd 0.004). After each 180 deg U-turn that put wheel_odom's heading 37 deg
-         off truth for a whole corridor leg. Do not use ${track} here, and do not
-         change ${track} itself - it also positions the wheels. Paired with
-         any controller that rescales yaw rate must assume this value. -->
+    <!-- [m] effective track of the skid-steer base: 1.207 x wheel spacing (see README) -->
     <xacro:property name="wheel_separation_effective" value="${track * 1.207}"/>
     <gazebo>
         <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
@@ -25,13 +17,13 @@
 
             <!-- Uncomment for wheel odom as main odometry -->
             <frame_id>$(arg ns)/odom</frame_id>
-             <child_frame_id>$(arg ns)/base_link</child_frame_id>
-            
+            <child_frame_id>$(arg ns)/base_link</child_frame_id>
+
             <topic>$(arg ns)/cmd_vel</topic>
             <tf_topic>$(arg ns)/diff_drive_tf</tf_topic>
             <odom_topic>$(arg ns)/wheel_odom</odom_topic>
 
-            <odom_publish_frequency>100</odom_publish_frequency> 
+            <odom_publish_frequency>100</odom_publish_frequency>
         </plugin>
     </gazebo>
 
@@ -41,11 +33,11 @@
             <!-- Uncomment for wheel odom as main odom-->
             <odom_frame>$(arg ns)/world_gt</odom_frame>
             <robot_base_frame>$(arg ns)/base_link_gt</robot_base_frame>
-            
+
             <!-- Uncomment for ground truth odom as main odom -->
             <!-- <odom_frame>$(arg ns)/odom</odom_frame>
             <robot_base_frame>$(arg ns)/base_link</robot_base_frame> -->
-            
+
             <odom_topic>$(arg ns)/odom</odom_topic>
             <tf_topic>/gz_odom_tf</tf_topic>
 
@@ -77,7 +69,7 @@
                 <visualize>true</visualize>
                 <always_on>1</always_on>
                 <update_rate>50</update_rate>
-                
+
                 <lidar>
                     <scan>
                         <horizontal>
@@ -199,7 +191,7 @@
                         <clip>
                             <near>0.105</near>      <!-- min range -->
                             <far>8.0</far>          <!-- max range -->
-                        </clip>    
+                        </clip>
                     </depth_camera>
                     <noise>
                         <type>gaussian</type>
