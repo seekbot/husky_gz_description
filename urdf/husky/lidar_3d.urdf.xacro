@@ -52,11 +52,6 @@
           <mesh filename="file://$(find husky_gz_description)/meshes/husky/vlp16/VLP16_scan.dae" />
         </geometry>
       </visual>
-      <collision>
-        <geometry>
-          <sphere radius="0"/>
-        </geometry>
-      </collision>
     </link>
 
   </xacro:macro>
