@@ -42,11 +42,17 @@
 
     <!-- RGB-D (Intel RealSense) Camera -->
     <xacro:arg name="rgbd_enabled"          default="True"/>
-    <xacro:arg name="rgbd_topic"       default="$(optenv HUSKY_REALSENSE_TOPIC realsense)" />
-    <xacro:arg name="rgbd_prefix"      default="$(optenv HUSKY_REALSENSE_PREFIX camera)" />
-    <xacro:arg name="rgbd_parent"      default="$(optenv HUSKY_REALSENSE_PARENT top_plate_link)" />
-    <xacro:arg name="rgbd_xyz"         default="$(optenv HUSKY_REALSENSE_XYZ 0 0 0)" />
-    <xacro:arg name="rgbd_rpy"         default="$(optenv HUSKY_REALSENSE_RPY 0 0 0)" />
+    <xacro:arg name="rgbd_topic"            default="$(optenv HUSKY_REALSENSE_TOPIC realsense)" />
+    <xacro:arg name="rgbd_prefix"           default="$(optenv HUSKY_REALSENSE_PREFIX camera)" />
+    <xacro:arg name="rgbd_parent"           default="$(optenv HUSKY_REALSENSE_PARENT top_plate_link)" />
+    <xacro:arg name="rgbd_xyz"              default="$(optenv HUSKY_REALSENSE_XYZ 0 0 0)" />
+    <xacro:arg name="rgbd_rpy"              default="$(optenv HUSKY_REALSENSE_RPY 0 0 0)" />
+
+    <!-- IMU Link -->
+    <xacro:arg name="imu_enabled"           default="True"/>
+    <xacro:arg name="imu_xyz"               default="$(optenv HUSKY_IMU_XYZ 0.19 0 0.149)"/>
+    <xacro:arg name="imu_rpy"               default="$(optenv HUSKY_IMU_RPY 0 -1.5708 3.1416)"/>
+    <xacro:arg name="imu_parent"            default="$(optenv HUSKY_IMU_PARENT base_link)"/>
 
     <!-- Base Link -->
     <link name="$(arg ns)/base_link">
@@ -155,6 +161,16 @@
     <xacro:wheel wheel_prefix="rear_right" namespace="$(arg ns)">
         <origin xyz="${-wheel_base/2}  ${-track/2} ${wheel_vertical_offset}" rpy="0 0 0"/>
     </xacro:wheel>
+
+    <!-- IMU Link -->
+    <xacro:if value="$(arg imu_enabled)">
+        <link name="$(arg ns)/imu_link"/>
+        <joint name="$(arg ns)/imu_joint" type="fixed">
+            <origin xyz="$(arg imu_xyz)" rpy="$(arg imu_rpy)"/>
+            <parent link="$(arg ns)/$(arg imu_parent)"/>
+            <child link="$(arg ns)/imu_link"/>
+        </joint>
+    </xacro:if>
 
     <!-- 2D LiDAR -->
     <xacro:if value="$(arg lidar_2d_enabled)">
