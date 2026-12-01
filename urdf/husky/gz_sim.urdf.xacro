@@ -60,7 +60,7 @@
         </plugin>
     </gazebo>
 
-    <!-- IMU (XSENS) -->
+    <!-- IMU sensor; imu_noise:=False makes it noise-free -->
     <xacro:if value="$(arg imu_enabled)">
         <gazebo reference="$(arg ns)/imu_link">
             <sensor name="imu" type="imu">
@@ -68,6 +68,18 @@
                 <update_rate>200</update_rate>
                 <topic>$(arg ns)/imu/data</topic>
                 <gz_frame_id>$(arg ns)/imu_link</gz_frame_id>
+                <imu>
+                    <angular_velocity>
+                        <x><xacro:imu_axis_noise sd="${gyro_sd}" bias="${gyro_bias}"/></x>
+                        <y><xacro:imu_axis_noise sd="${gyro_sd}" bias="${gyro_bias}"/></y>
+                        <z><xacro:imu_axis_noise sd="${gyro_sd}" bias="${gyro_bias}"/></z>
+                    </angular_velocity>
+                    <linear_acceleration>
+                        <x><xacro:imu_axis_noise sd="${acc_sd}" bias="${acc_bias_xy}"/></x>
+                        <y><xacro:imu_axis_noise sd="${acc_sd}" bias="${acc_bias_xy}"/></y>
+                        <z><xacro:imu_axis_noise sd="${acc_sd}" bias="${acc_bias_z}"/></z>
+                    </linear_acceleration>
+                </imu>
             </sensor>
         </gazebo>
     </xacro:if>

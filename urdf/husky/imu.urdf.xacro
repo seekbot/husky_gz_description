@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- IMU: link macro and Xsens MTi-630 noise model (see README); sensor in gz_sim.urdf.xacro -->
+
+    <xacro:property name="imu_gyro_sd" value="1.728e-3"/>      <!-- [rad/s] -->
+    <xacro:property name="imu_gyro_bias" value="3.879e-5"/>    <!-- [rad/s] -->
+    <xacro:property name="imu_acc_sd" value="8.321e-3"/>       <!-- [m/s^2] -->
+    <xacro:property name="imu_acc_bias_xy" value="9.807e-5"/>  <!-- [m/s^2] -->
+    <xacro:property name="imu_acc_bias_z" value="1.471e-4"/>   <!-- [m/s^2] -->
+    <xacro:property name="imu_bias_tau" value="1000.0"/>       <!-- [s] -->
+
+    <xacro:property name="imu_n"            value="${1.0 if $(arg imu_noise) else 0.0}"/>
+    <xacro:property name="gyro_sd"          value="${imu_n * imu_gyro_sd}"/>
+    <xacro:property name="gyro_bias"        value="${imu_n * imu_gyro_bias}"/>
+    <xacro:property name="acc_sd"           value="${imu_n * imu_acc_sd}"/>
+    <xacro:property name="acc_bias_xy"      value="${imu_n * imu_acc_bias_xy}"/>
+    <xacro:property name="acc_bias_z"       value="${imu_n * imu_acc_bias_z}"/>
+
+    <xacro:macro name="imu" params="prefix parent *origin">
+        <link name="${prefix}imu_link"/>
+        <joint name="${prefix}imu_joint" type="fixed">
+            <xacro:insert_block name="origin"/>
+            <parent link="${parent}"/>
+            <child link="${prefix}imu_link"/>
+        </joint>
+    </xacro:macro>
+
+    <xacro:macro name="imu_axis_noise" params="sd bias">
+        <noise type="gaussian">
+            <mean>0.0</mean>
+            <stddev>${sd}</stddev>
+            <bias_mean>0.0</bias_mean>
+            <bias_stddev>0.0</bias_stddev>
+            <dynamic_bias_stddev>${bias}</dynamic_bias_stddev>
+            <dynamic_bias_correlation_time>${imu_bias_tau}</dynamic_bias_correlation_time>
+        </noise>
+    </xacro:macro>
+</robot>
